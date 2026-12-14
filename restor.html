@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodExpress | Restaurants Near You</title>
+  <style>
+:root{--red:#e50914;--dark-red:#8b0000;--black:#0a0a0a;--card:#181818;--text:#f5f5f5;--muted:#aaa;--gold:#ffc107}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--black);color:var(--text);line-height:1.6}
+
+header{background:#000;border-bottom:2px solid var(--red);position:sticky;top:0;z-index:10}
+.header-inner{max-width:1200px;margin:auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-size:1.5rem;font-weight:800;color:var(--text);text-decoration:none}
+.logo span{color:var(--red);margin-left:-8px}
+nav ul{display:flex;flex-wrap:wrap;gap:28px;list-style:none}
+nav a{color:var(--text);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:all .25s ease}
+nav a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* Icons: rounded line style in a red circle */
+.icon{width:26px;height:26px;padding:5px;border-radius:50%;background:rgba(229,9,20,.18);fill:none;stroke:#ff3b45;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.logo .icon{width:38px;height:38px;padding:7px;background:var(--red);stroke:#fff}
+
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:30px;padding:10px 26px;font:600 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:all .25s ease}
+.btn:hover{background:#b80710}
+.btn:active{transform:scale(.97)}
+a:focus,button:focus{outline:3px solid #fff;outline-offset:3px}
+
+.banner{background:linear-gradient(135deg,#000 0%,#3d0005 50%,#b00610 100%);text-align:center;padding:90px 24px}
+.banner-content{animation:fadeUp 1s ease both}
+.banner h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.2;margin-bottom:14px}
+.banner h1::before{content:"✦";display:block;color:var(--red);font-size:2rem}
+.banner p{color:#ddd;font-size:1.15rem;margin-bottom:28px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.listing{max-width:1200px;margin:auto;padding:60px 24px}
+h2{text-align:center;font-size:2rem;margin-bottom:40px}
+h2::first-letter{font-size:1.5em;color:var(--red)}
+h2::after{content:"";display:block;width:90px;height:4px;background:var(--red);border-radius:4px;margin:10px auto 0}
+
+.restaurant-grid{display:flex;flex-wrap:wrap;gap:24px}
+.restaurant-card{width:calc((100% - 48px)/3);background:var(--card);border:2px solid #2a2a2a;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.6);transition:all .25s ease;animation:cardEntrance .6s ease backwards}
+.restaurant-card:nth-child(odd){border-top:5px solid var(--red)}
+.restaurant-card:first-child{border:3px solid var(--gold)}
+.restaurant-card:first-child h3::after{content:"Featured";margin-left:10px;padding:2px 10px;border-radius:20px;background:var(--gold);color:#000;font-size:.75rem;vertical-align:middle}
+.restaurant-card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(229,9,20,.4)}
+@keyframes cardEntrance{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+.card-media{position:relative;height:200px;background:var(--dark-red)}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:.8rem;font-weight:700;padding:4px 12px;border-radius:6px}
+.card-body{padding:18px}
+.category{color:var(--muted);margin-bottom:14px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;list-style:none;border-top:1px solid #333;padding-top:14px;font-size:.88rem}
+.meta li{display:flex;align-items:center;gap:6px}
+
+footer{background:#000;border-top:2px solid var(--red);text-align:center;padding:24px;color:var(--muted)}
+
+@media (max-width:992px){.restaurant-card{width:calc((100% - 24px)/2)}}
+@media (max-width:767px){
+  .restaurant-card{width:100%}
+  .header-inner{justify-content:center}
+  nav{order:3;width:100%}
+  nav ul{justify-content:center;gap:18px}
+  .banner{padding:60px 20px}
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 006 0V3M17 21V3c-3 2-4 6-3 10h3"/></svg>Food<span>Express</span></a>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#restaurants">Offers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="btn">Login</button>
+    </div>
+  </header>
+  <main>
+    <section class="banner">
+      <div class="banner-content">
+        <h1>Discover the Best Restaurants Near You</h1>
+        <p>Fresh food, great offers and fast delivery to your door.</p>
+        <a href="#restaurants" class="btn">Explore Restaurants</a>
+      </div>
+    </section>
+    <section class="listing" id="restaurants">
+      <h2>Popular Restaurants Near You</h2>
+      <div class="restaurant-grid">
+      <article class="restaurant-card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800&q=80" alt="Food from Spice Route">
+          <span class="badge">20% OFF</span>
+        </div>
+        <div class="card-body">
+          <h3>Spice Route</h3>
+          <p class="category">Indian · North Indian</p>
+          <ul class="meta">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>4.6</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>25–30 min</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Min ₹199</li>
+          </ul>
+        </div>
+      </article>
+      <article class="restaurant-card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=80" alt="Food from Dragon Wok">
+          <span class="badge">Free Delivery</span>
+        </div>
+        <div class="card-body">
+          <h3>Dragon Wok</h3>
+          <p class="category">Chinese · Noodles</p>
+          <ul class="meta">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>4.4</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30–35 min</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Min ₹149</li>
+          </ul>
+        </div>
+      </article>
+      <article class="restaurant-card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80" alt="Food from Pasta Piazza">
+          <span class="badge">30% OFF</span>
+        </div>
+        <div class="card-body">
+          <h3>Pasta Piazza</h3>
+          <p class="category">Italian · Pizza, Pasta</p>
+          <ul class="meta">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>4.7</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>35–40 min</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Min ₹249</li>
+          </ul>
+        </div>
+      </article>
+      <article class="restaurant-card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80" alt="Food from Burger Barn">
+          <span class="badge">Buy 1 Get 1</span>
+        </div>
+        <div class="card-body">
+          <h3>Burger Barn</h3>
+          <p class="category">Fast Food · Burgers</p>
+          <ul class="meta">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>4.3</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20–25 min</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Min ₹99</li>
+          </ul>
+        </div>
+      </article>
+      <article class="restaurant-card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80" alt="Food from Sushi Central">
+          <span class="badge">15% OFF</span>
+        </div>
+        <div class="card-body">
+          <h3>Sushi Central</h3>
+          <p class="category">Japanese · Sushi</p>
+          <ul class="meta">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>4.8</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40–45 min</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Min ₹349</li>
+          </ul>
+        </div>
+      </article>
+      <article class="restaurant-card">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800&q=80" alt="Food from Sweet Cravings">
+          <span class="badge">Free Delivery</span>
+        </div>
+        <div class="card-body">
+          <h3>Sweet Cravings</h3>
+          <p class="category">Desserts · Bakery</p>
+          <ul class="meta">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>4.5</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20–30 min</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/></svg>Min ₹129</li>
+          </ul>
+        </div>
+      </article>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">© 2026 FoodExpress · support@foodexpress.example</footer>
+</body>
+</html>
